@@ -147,4 +147,4 @@ Remove-Item "C:\ProgramData\DS5Forwarder" -Recurse -Force
 
 ## License
 
-MIT
+MIT - see [LICENSE](LICENSE).
