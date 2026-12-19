@@ -1,0 +1,5 @@
+# DS5Forwarder: allow ds5forwarder group access to Bluetooth DualSense hidraw
+SUBSYSTEM=="hidraw", KERNELS=="0005:054C:0CE6.*", MODE="0660", GROUP="ds5forwarder"
+
+# Keep USB Bluetooth radios out of runtime autosuspend for lower HID latency.
+ACTION=="add", SUBSYSTEM=="usb", ATTR{bDeviceClass}=="e0", TEST=="power/control", ATTR{power/control}="on"

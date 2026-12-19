@@ -1,0 +1,22 @@
+[Unit]
+Description=DS5Forwarder VIIPER USB/IP server
+Documentation=https://github.com/Alia5/VIIPER
+After=network-online.target bluetooth.service
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=@DS5_USER@
+Group=@DS5_PRIMARY_GROUP@
+WorkingDirectory=@DS5_TARGET@
+ExecStart=@DS5_TARGET@/bin/viiper-linux-amd64 server --usb.addr=0.0.0.0:3241 --api.addr=127.0.0.1:3242 --api.auto-attach-local-client=false --usb.report-buffer=0 --log.level=info --update-notify=none
+Restart=on-failure
+RestartSec=2
+CPUSchedulingPolicy=rr
+CPUSchedulingPriority=10
+LimitRTPRIO=20
+NoNewPrivileges=true
+PrivateTmp=true
+
+[Install]
+WantedBy=multi-user.target

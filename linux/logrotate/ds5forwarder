@@ -1,0 +1,10 @@
+# Rotate DS5Forwarder feeder logs without interrupting the running daemon.
+@DS5_TARGET@/logs/*.log {
+    daily
+    rotate 7
+    missingok
+    notifempty
+    compress
+    delaycompress
+    copytruncate
+}

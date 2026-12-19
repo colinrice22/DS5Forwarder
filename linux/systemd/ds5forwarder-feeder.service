@@ -1,0 +1,22 @@
+[Unit]
+Description=DS5Forwarder DualSense Bluetooth to VIIPER feeder
+After=ds5forwarder-viiper.service bluetooth.service
+Wants=ds5forwarder-viiper.service
+
+[Service]
+Type=simple
+User=@DS5_USER@
+Group=@DS5_PRIMARY_GROUP@
+SupplementaryGroups=@DS5_GROUP@
+WorkingDirectory=@DS5_TARGET@
+ExecStart=@DS5_PYTHON@ @DS5_TARGET@/src/ds5_feeder.py --device-type dualsense_full --audio-port @DS5_AUDIO_PORT@ --log-file @DS5_TARGET@/logs/feeder.log
+Restart=always
+RestartSec=2
+CPUSchedulingPolicy=rr
+CPUSchedulingPriority=10
+LimitRTPRIO=20
+NoNewPrivileges=true
+PrivateTmp=true
+
+[Install]
+WantedBy=multi-user.target

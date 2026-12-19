@@ -1,0 +1,26 @@
+# Runtime artifacts, secrets, logs, backups and downloaded binaries
+logs/
+backups/
+bin/
+run/
+*.log
+*.pid
+viiper.key.txt
+*.key
+
+# Python caches
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+
+# Local / OS files
+.env
+*.local
+.DS_Store
+Thumbs.db
+
+# Editor / tooling
+.idea/
+.vscode/
+*.swp
